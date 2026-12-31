@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360 Moto Shop | Taller Especializado y Repuestos en Amatitlán</title>
+
+    <!-- Fuentes Google: Estilo Racing / Industrial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO DARK RACING --- */
+        :root {
+            --bg-dark: #09090B;
+            --bg-surface: #121216;
+            --bg-card: #18181D;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --accent: #FF5500;
+            --accent-hover: #FF6E26;
+            --accent-glow: rgba(255, 85, 0, 0.35);
+            --text-main: #F4F4F6;
+            --text-muted: #A1A1AA;
+            --whatsapp: #25D366;
+            --radius: 14px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* --- RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* --- ETIQUETAS Y TÍTULOS --- */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            background: rgba(255, 85, 0, 0.1);
+            border: 1px solid rgba(255, 85, 0, 0.25);
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 14px;
+            color: #FFFFFF;
+        }
+
+        .section-header h2 span {
+            color: var(--accent);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #E04400);
+            color: #FFFFFF;
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(255, 85, 0, 0.5);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.06);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* --- HEADER FLOTANTE BLANCO (CONTRASTE CON LOGO) --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    transition: var(--transition);
+}
+
+header.scrolled {
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 82px;
+}
+
+.logo-header img {
+    height: 52px;
+    width: auto;
+    display: block;
+    filter: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #18181D;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a:not(.nav-cta):hover {
+    color: var(--accent);
+}
+
+.nav-links a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    bottom: -6px;
+    left: 0;
+    transition: var(--transition);
+}
+
+.nav-links a:not(.nav-cta):hover::after {
+    width: 100%;
+}
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #FFFFFF !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(255, 85, 0, 0.3);
+}
+
+.nav-cta:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.6rem;
+    color: #18181D;
+    cursor: pointer;
+}
+
+      /* --- HERO SECTION CENTRADA --- */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 120px;
+    padding-bottom: 70px;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(255, 85, 0, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.88) 0%, rgba(9, 9, 11, 0.76) 55%, rgba(9, 9, 11, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+}
+
+.hero-grid {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero .eyebrow {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 85, 0, 0.12);
+    border: 1px solid rgba(255, 85, 0, 0.35);
+    padding: 7px 16px;
+    font-size: 0.76rem;
+    letter-spacing: 2.2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3.4rem, 7.2vw, 5.6rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 0.92;
+    letter-spacing: -0.5px;
+    margin-bottom: 22px;
+    color: #FFFFFF;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 span {
+    color: var(--accent);
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: currentColor;
+    display: block;
+}
+
+.hero p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: rgba(244, 244, 246, 0.88);
+    max-width: 580px;
+    margin: 0 auto 34px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+    border-radius: 999px;
+    padding: 15px 32px;
+}
+
+.hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    border-radius: 0;
+}
+
+.hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #F4F4F6;
+}
+
+.hero-meta-item i {
+    color: var(--accent);
+    font-size: 1.05rem;
+}
+
+        /* --- SECCIÓN SERVICIOS DE TALLER --- */
+        .services {
+            background: var(--bg-surface);
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 85, 0, 0.45);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-number {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.service-card:hover .card-number {
+    -webkit-text-stroke-color: rgba(255, 85, 0, 0.45);
+    transform: translateY(-4px) scale(1.04);
+}
+
+        .service-icon {
+            width: 62px;
+            height: 62px;
+            background: rgba(255, 85, 0, 0.12);
+            border: 1px solid rgba(255, 85, 0, 0.25);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            margin-bottom: 24px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* --- SECCIÓN TIENDA / REPUESTOS --- */
+        .shop {
+            background: var(--bg-dark);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .shop-item {
+            background: linear-gradient(180deg, var(--bg-card) 0%, #131317 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 32px 26px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .shop-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 85, 0, 0.4);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .shop-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 22px;
+            transition: var(--transition);
+        }
+
+        .shop-item:hover .shop-icon-wrap {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .shop-item h3 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .shop-item p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .shop-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+        }
+
+        .shop-link i {
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .shop-item:hover .shop-link {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .shop-item:hover .shop-link i {
+            color: #FFFFFF;
+            transform: translateX(4px);
+        }
+
+        /* --- SECCIÓN POR QUÉ ELEGIRNOS --- */
+        .why-us {
+            background:
+                linear-gradient(rgba(9, 9, 11, 0.88), rgba(9, 9, 11, 0.92)),
+                url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-box {
+            background: rgba(24, 24, 29, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            border-color: rgba(255, 85, 0, 0.45);
+            transform: translateY(-4px);
+        }
+
+        .feature-box i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+
+        .feature-box h4 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* --- SECCIÓN CONTACTO Y MAPA --- */
+        .contact {
+            background: var(--bg-surface);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 85, 0, 0.12);
+            border: 1px solid rgba(255, 85, 0, 0.25);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1.15rem;
+            color: #FFFFFF;
+            margin-bottom: 2px;
+        }
+
+        .info-text p, .info-text a {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            transition: var(--transition);
+        }
+
+        .info-text a:hover {
+            color: var(--accent);
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            min-height: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) invert(92%) contrast(90%);
+            transition: var(--transition);
+        }
+
+        .map-container:hover iframe {
+            filter: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-subtle);
+            padding: 50px 0 28px;
+        }
+
+        .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+        .footer-brand h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-style: italic;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .footer-brand h3 span {
+            color: var(--accent);
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: #D4D4D8;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: #FFFFFF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 22px;
+            text-align: center;
+            color: #71717A;
+            font-size: 0.85rem;
+        }
+
+        /* --- BOTÓN FLOTANTE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--whatsapp);
+            color: #FFFFFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2.2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 72px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 82px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 22, 0.98);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 28px 0;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-subtle);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.35s ease;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .hero-meta {
+                gap: 18px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                justify-content: center;
+            }
+        }
+
+        .footer-credit {
+    color: var(--accent);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.footer-credit:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo-header">
+                <img src="logo2.png" alt="360 Moto Shop Logo">
+            </a>
+
+            <div class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Taller</a>
+                <a href="#tienda">Tienda</a>
+                <a href="#nosotros">¿Por qué nosotros?</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="https://wa.me/50241023618?text=Hola%20360%20Moto%20Shop,%20quisiera%20agendar%20un%20servicio%20o%20cotizar%20un%20repuesto." target="_blank" class="nav-cta">
+                    <i class="fa-brands fa-whatsapp"></i> Cotizar
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-grid" data-aos="fade-up" data-aos-duration="900">
+                <h1>Todo para tu moto en <span>360 MotoShop</span></h1>
+                <p>Especialistas en servicios mayores, menores, reparaciones generales y venta de repuestos, aceites y accesorios de la mejor calidad en Amatitlán.</p>
+
+                <div class="hero-buttons">
+                    <a href="https://wa.me/50241023618?text=Hola,%20quisiera%20información%20sobre%20los%20servicios%20de%20taller." target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-wrench"></i> Agendar Servicio
+                    </a>
+                    <a href="#tienda" class="btn btn-glass">
+                        <i class="fa-solid fa-store"></i> Ver Tienda
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Calidad Garantizada</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Atención Honesta y Rápida</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <i class="fa-solid fa-toolbox"></i>
+                        <span>Taller y Tienda Integrados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS DE TALLER -->
+    <section class="services section-padding" id="servicios">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+               
+                <h2>Servicios de <span>Taller</span></h2>
+                <p>Mantenemos tu motocicleta en óptimas condiciones con mano de obra calificada</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="card-number">01</span>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-oil-can"></i>
+                    </div>
+                    <h3>Servicio Menor</h3>
+                    <p>Cambio de aceite, limpieza y ajuste de cadena, revisión de frenos, presión de neumáticos, luces y calibración básica.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <span class="card-number">02</span>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3>Servicio Mayor</h3>
+                    <p>Mantenimiento completo: limpieza de carburador o inyector, cambio de bujía, filtros, aceite, revisión de válvulas, frenos y sistema eléctrico.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <span class="card-number">03</span>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Reparaciones Generales</h3>
+                    <p>Diagnóstico y reparación de motor, cajas de velocidad, embragues, suspensión, sistema eléctrico y enderezado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIENDA DE REPUESTOS -->
+    <section class="shop section-padding" id="tienda">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                
+                <h2>Tienda de <span>Repuestos</span></h2>
+                <p>Encuentra todo lo que necesitas para el mantenimiento y estilo de tu moto</p>
+            </div>
+
+            <div class="shop-grid">
+                <div class="shop-item" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="shop-icon-wrap">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3>Aceites y Lubricantes</h3>
+                    <p>Aceites minerales, semi-sintéticos y sintéticos, además de lubricantes para cadena y líquidos de frenos.</p>
+                    <a href="https://wa.me/50241023618?text=Hola,%20busco%20aceite%20para%20mi%20moto." target="_blank" class="shop-link">
+                        Consultar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="shop-item" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="shop-icon-wrap">
+                        <i class="fa-solid fa-cog"></i>
+                    </div>
+                    <h3>Repuestos</h3>
+                    <p>Kits de arrastre, pastillas de freno, filtros, bujías, cables, baterías y piezas de motor de alta durabilidad.</p>
+                    <a href="https://wa.me/50241023618?text=Hola,%20quisiera%20cotizar%20un%20repuesto." target="_blank" class="shop-link">
+                        Consultar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="shop-item" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="shop-icon-wrap">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3>Accesorios y Equipo</h3>
+                    <p>Cascos, guantes, espejos, luces LED, defensas, porta celulares y todo para tu seguridad y comodidad.</p>
+                    <a href="https://wa.me/50241023618?text=Hola,%20quisiera%20ver%20accesorios%20para%20moto." target="_blank" class="shop-link">
+                        Consultar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="shop-item" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="shop-icon-wrap">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h3>Llantas y Tubos</h3>
+                    <p>Gran variedad de medidas y estilos de llantas para ciudad, trabajo o doble propósito.</p>
+                    <a href="https://wa.me/50241023618?text=Hola,%20quisiera%20cotizar%20una%20llanta." target="_blank" class="shop-link">
+                        Consultar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section class="why-us section-padding" id="nosotros">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+               
+                <h2>¿Por qué elegir <span>360 Moto Shop?</span></h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-award"></i>
+                    <h4>Calidad Garantizada</h4>
+                    <p>Trabajamos con marcas reconocidas para asegurar el rendimiento de tu motocicleta.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-user-check"></i>
+                    <h4>Atención Honesta</h4>
+                    <p>Diagnósticos claros y precios justos sin cobros sorpresa.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-clock"></i>
+                    <h4>Servicio Eficiente</h4>
+                    <p>Respetamos tu tiempo entregando tu moto en el plazo acordado.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h4>Todo en un solo lugar</h4>
+                    <p>Taller mecánico y tienda de repuestos integrados para tu comodidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>360<span>MotoShop</span></h3>
+                    <p>6ta calle 6-78 Barrio San Juan, Amatitlán</p>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/p/360-MOTO-SHOP-100054230992004/" target="_blank" title="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@360.motoshop" target="_blank" title="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://wa.me/50241023618" target="_blank" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+           <div class="footer-bottom">
+    <p>
+        © 2026 Todos los derechos reservados. · Desarrollado por
+        <a href="https://www.instagram.com/thisisantony_/" target="_blank" rel="noopener noreferrer" class="footer-credit">
+            Antony de León
+        </a>
+    </p>
+</div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/50241023618?text=Hola%20360%20Moto%20Shop,%20vengo%20de%20la%20página%20web%20y%20necesito%20información." class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 80
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        });
+    </script>
+</body>
+</html>
